@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Signal — Know what’s moving</title>
+  <meta name="description" content="A clear, human briefing on the threats shaping your digital world." />
+  <style>
+    :root { --ink:#edf3f1; --muted:#91a4a1; --bg:#071414; --panel:#0c1e1d; --line:#1b3734; --lime:#d2f85d; --orange:#ff8b5c; --cyan:#84e9dc; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.45; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.08; background-image:linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size:48px 48px; mask-image:linear-gradient(to bottom,black,transparent 75%); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1180px; margin:auto; padding:0 28px; }
+    nav { height:80px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); position:relative; z-index:1; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.02em; }
+    .mark { width:28px; height:28px; border:2px solid var(--lime); border-radius:8px 8px 12px 12px; display:grid; place-items:center; color:var(--lime); font-size:13px; position:relative; }
+    .mark:after { content:""; width:8px; height:8px; border:1px solid var(--lime); border-radius:50%; }
+    .navlinks { display:flex; gap:28px; color:var(--muted); font-size:14px; }
+    .navlinks a:hover { color:var(--ink); }
+    .nav-cta { border:1px solid var(--line); padding:10px 15px; border-radius:999px; font-size:13px; }
+    .nav-cta:hover { border-color:var(--lime); color:var(--lime); }
+    .hero { padding:104px 0 90px; display:grid; grid-template-columns:1.08fr .92fr; gap:80px; align-items:center; }
+    .eyebrow { color:var(--lime); font-size:12px; text-transform:uppercase; letter-spacing:.18em; font-weight:800; margin-bottom:22px; }
+    h1 { font-size:clamp(48px,7vw,86px); line-height:.96; letter-spacing:-.065em; margin:0 0 28px; max-width:720px; }
+    h1 em { color:var(--lime); font-style:normal; }
+    .hero-copy { color:var(--muted); font-size:18px; max-width:510px; margin-bottom:34px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:14px 19px; font-weight:750; font-size:14px; transition:.2s ease; }
+    .btn-primary { background:var(--lime); color:#12200f; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px #d2f85d2b; }
+    .btn-ghost { border:1px solid var(--line); color:var(--ink); }
+    .btn-ghost:hover { border-color:var(--cyan); color:var(--cyan); }
+    .signal { background:linear-gradient(150deg,#112b28,#0b1a1a); border:1px solid #28504b; border-radius:24px; padding:25px; position:relative; overflow:hidden; box-shadow:0 24px 80px #0005; }
+    .signal:before { content:""; position:absolute; width:220px; height:220px; right:-80px; top:-80px; background:var(--lime); opacity:.12; filter:blur(45px); border-radius:50%; }
+    .signal-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:35px; }
+    .signal-label { font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+    .live { color:var(--lime); font-size:12px; display:flex; gap:7px; align-items:center; }
+    .live i { display:block; width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 13px var(--lime); }
+    .score { display:flex; align-items:end; gap:15px; margin-bottom:18px; }
+    .score strong { font-size:88px; letter-spacing:-.08em; line-height:.8; }
+    .score span { color:var(--orange); font-weight:700; margin-bottom:4px; }
+    .meter { height:9px; background:#1b3734; border-radius:9px; overflow:hidden; }
+    .meter b { display:block; width:67%; height:100%; border-radius:9px; background:linear-gradient(90deg,var(--lime),var(--orange)); }
+    .signal-foot { display:flex; justify-content:space-between; margin-top:15px; color:var(--muted); font-size:12px; }
+    .briefs { border-top:1px solid var(--line); padding:26px 0 90px; }
+    .ticker { display:flex; gap:18px; align-items:center; color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; }
+    .ticker strong { color:var(--orange); font-size:11px; letter-spacing:.14em; }
+    .ticker span { color:#45635e; }
+    section { padding:78px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:32px; }
+    .section-head h2 { font-size:clamp(30px,4vw,50px); line-height:1; letter-spacing:-.05em; margin:0; max-width:520px; }
+    .section-head p { color:var(--muted); max-width:330px; margin:0; font-size:15px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { background:var(--panel); border:1px solid var(--line); padding:24px; border-radius:17px; min-height:270px; display:flex; flex-direction:column; transition:.25s ease; }
+    .card:hover { transform:translateY(-5px); border-color:#3b6960; background:#102523; }
+    .card-tag { color:var(--orange); text-transform:uppercase; letter-spacing:.14em; font-size:10px; font-weight:800; }
+    .card h3 { font-size:22px; letter-spacing:-.035em; margin:18px 0 10px; }
+    .card p { color:var(--muted); font-size:14px; margin:0; }
+    .card-link { margin-top:auto; padding-top:25px; color:var(--cyan); font-size:13px; font-weight:700; }
+    .card-link:after { content:"  ↗"; }
+    .protocol { background:#d2f85d; color:#12200f; border-radius:25px; padding:48px; display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center; }
+    .protocol h2 { font-size:clamp(32px,4vw,53px); line-height:.98; letter-spacing:-.06em; margin:0 0 15px; }
+    .protocol p { max-width:400px; margin:0; color:#45602c; }
+    .checklist { display:grid; gap:10px; }
+    .check { background:#e1ff80; border:1px solid #bce347; border-radius:12px; padding:14px 16px; display:flex; gap:13px; align-items:center; font-size:14px; font-weight:700; cursor:pointer; }
+    .check input { accent-color:#12200f; width:17px; height:17px; }
+    .check.done { opacity:.58; text-decoration:line-through; }
+    .footer { border-top:1px solid var(--line); padding:28px 0 45px; display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+    .footer strong { color:var(--ink); }
+    @media(max-width:800px) { .hero { grid-template-columns:1fr; gap:52px; padding-top:70px; } .navlinks { display:none; } .cards { grid-template-columns:1fr; } .protocol { grid-template-columns:1fr; gap:28px; padding:30px; } .section-head { display:block; } .section-head p { margin-top:15px; } }
+    @media(max-width:480px) { .wrap { padding:0 18px; } h1 { font-size:54px; } .hero { padding-bottom:65px; } .footer { display:block; } .footer span { display:block; margin-top:8px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> SIGNAL / CYBERSECURITY</a><div class="navlinks"><a href="#briefs">Briefs</a><a href="#protocol">Protocol</a><a href="#about">About</a></div><a class="nav-cta" href="#protocol">Run a check</a></nav>
+    <main id="top">
+      <section class="hero">
+        <div><div class="eyebrow">The clear signal in a noisy threat landscape</div><h1>Stay ahead of <em>what’s moving.</em></h1><p class="hero-copy">Cybersecurity, translated for humans. Get the context behind the headline, the risk behind the click, and the next move that actually helps.</p><div class="actions"><a class="btn btn-primary" href="#briefs">Explore the briefings</a><a class="btn btn-ghost" href="#protocol">Start with your basics</a></div></div>
+        <div class="signal" aria-label="Current risk signal"><div class="signal-top"><span class="signal-label">Global threat signal</span><span class="live"><i></i> Monitoring live</span></div><div class="score"><strong>67</strong><span>elevated</span></div><div class="meter"><b></b></div><div class="signal-foot"><span>Last calibrated 08:42 UTC</span><span>+12% this week</span></div></div>
+      </section>
+      <div class="briefs"><div class="ticker"><strong>FIELD NOTES / 25 NOV 2026</strong><span>•</span><span>Passkeys are gaining ground</span><span>•</span><span>Supply-chain attacks remain quiet by design</span><span>•</span><span>Backups are a security control</span></div></div>
+      <section id="briefs"><div class="section-head"><h2>Three things worth your attention.</h2><p>Skip the panic cycle. These are the patterns that change how you should act this week.</p></div><div class="cards"><article class="card"><span class="card-tag">01 / Identity</span><h3>The login is becoming the perimeter.</h3><p>Passwords are still the easiest door to leave unlocked. Learn where passkeys, MFA, and recovery flows fit together.</p><a class="card-link" href="#protocol">Read the identity brief</a></article><article class="card"><span class="card-tag">02 / Resilience</span><h3>Your backup is part of your defense.</h3><p>Ransomware doesn’t just target files. It targets your ability to recover. A resilient plan starts with one offline copy.</p><a class="card-link" href="#protocol">Build your recovery habit</a></article><article class="card"><span class="card-tag">03 / Awareness</span><h3>Trust is now a design problem.</h3><p>Good phishing looks like the rest of your workday. Slow down the moments where urgency is being used as a shortcut.</p><a class="card-link" href="#protocol">Spot the pressure signal</a></article></div></section>
+      <section id="protocol"><div class="protocol"><div><div class="eyebrow" style="color:#4e6d23">The 10-minute protocol</div><h2>Make your next click a little harder to regret.</h2><p>A small, repeatable baseline beats a perfect security plan you never revisit. Tick through the four moves that remove the most common points of failure.</p></div><div class="checklist"><label class="check"><input type="checkbox"> Turn on multi-factor authentication for email</label><label class="check"><input type="checkbox"> Update your phone and browser</label><label class="check"><input type="checkbox"> Check that your important files can be recovered</label><label class="check"><input type="checkbox"> Save a trusted contact for suspicious messages</label></div></div></section>
+    </main>
+    <footer class="footer" id="about"><strong>SIGNAL / CYBERSECURITY</strong><span>Make security a habit, not a headline.</span><span>© 2026 Signal desk</span></footer>
+  </div>
+  <script>document.querySelectorAll('.check input').forEach(i=>i.addEventListener('change',()=>i.closest('.check').classList.toggle('done',i.checked)));</script>
+</body>
+</html>
